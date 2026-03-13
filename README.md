@@ -1,4 +1,3 @@
-
 ---
 title: Contract Language Simplifier
 emoji: 📄
@@ -12,11 +11,9 @@ short_description: AI tool that simplifies legal contract language
 
 # Contract Language Simplifier
 
-> **AI-powered tool that transforms complex legal documents into plain, easy-to-understand English.**
+> **An AI-powered application that transforms complex, jargon-heavy legal documents into plain, easy-to-understand English.**
 
-## 🚀 Milestone 4 Completed — Multi-level Simplification, Key Term Highlighting & Admin Dashboard
-
-**Date:** March 7, 2026
+This application allows users to upload legal text, analyze its complexity, highlight difficult legal terms, and translate it into accessible language using advanced NLP models.
 
 ---
 
@@ -24,107 +21,42 @@ short_description: AI tool that simplifies legal contract language
 
 | Layer | Technology |
 |---|---|
-| **Backend** | Python 3.12+, Flask 3.0.0, Flask-CORS 4.0.0, Flask-Session 0.6.0 |
+| **Backend** | Python 3.12+, Flask 3.0.0, Flask-CORS, Flask-Session |
 | **AI / NLP** | HuggingFace Transformers (FLAN-T5), PyTorch, SpaCy, NLTK |
-| **Readability** | Textstat (Flesch-Kincaid, Gunning Fog) |
-| **Database** | MongoDB (Local / Atlas) via PyMongo 4.6.1 |
-| **Auth** | bcrypt 4.1.2, Flask Sessions |
+| **Readability Analysis** | Textstat (Flesch-Kincaid, Gunning Fog) |
+| **Database** | MongoDB (Local / Atlas) via PyMongo |
+| **Authentication** | bcrypt, Flask Sessions |
 | **Frontend** | HTML5, CSS3, Vanilla JavaScript, Inter font |
 
 ---
 
-## ✨ Features — All Milestones
+## ✨ Core Features
 
-### 🔵 Milestone 1 — User Authentication
-- ✅ **Registration** — Secure signup with name, email, phone & password validation
-- ✅ **Login / Logout** — bcrypt password hashing, secure session management
-- ✅ **Dashboard** — View and manage all uploaded documents
+### 🔵 User Management & Dashboard
+- **Authentication**: Secure signup and login with password hashing and session management.
+- **Document Dashboard**: A dedicated space for users to view, manage, and process their uploaded legal documents.
 
----
+### 🔵 NLP & Readability Analysis
+- **Text Preprocessing**: Automated cleaning, sentence segmentation (SpaCy), and tokenization (NLTK) of legal text.
+- **Readability Scoring**: Calculation of Flesch-Kincaid Grade Level & Gunning Fog Index to objectively measure text difficulty.
+- **Complexity Heatmap**: A visual, color-coded difficulty map applied directly to the original text.
 
-### 🔵 Milestone 2 — NLP & Readability Analysis
-- ✅ **Text Preprocessing** — Cleaning, sentence segmentation (SpaCy), tokenization (NLTK)
-- ✅ **Readability Scores** — Flesch-Kincaid Grade Level & Gunning Fog Index
-- ✅ **Word Complexity Heatmap** — Visual difficulty map directly on the text:
-  - 🔴 Complex (3+ syllables)
-  - 🟡 Medium (7+ chars)
-  - 🟢 Simple vocabulary
+### 🔵 AI-Powered Simplification
+- **Text Simplification (FLAN-T5)**: Our fine-tuned AI rewrites intricate legal clauses into plain English.
+- **Adjustable Intensity**: An interactive slider dynamically controls the simplification strength.
+- **Multi-Level Modes**: Choose between **Basic** (preserves structure), **Intermediate** (translates jargon), and **Advanced** (maximum simplification).
+- **Hybrid Summarization**: Extracts key points generating an AI abstract combined with extractive NLP fallback.
 
----
+### 🔵 Key Term Highlighting & Legal Glossary
+- **Term Detection**: Automatically identifies over 80 common legal terms in the uploaded text.
+- **Interactive Tooltips**: Hover over highlighted terms to see plain-English definitions instantly.
+- **Searchable Glossary**: A collapsible panel featuring a live search filter to look up definitions manually. 
 
-### 🔵 Milestone 3 — AI Model Integration (FLAN-T5)
-- ✅ **Text Simplification** — FLAN-T5 model rewrites legal text in plain English
-- ✅ **Adjustable Level** — Interactive slider (1–100) dynamically maps to model prompt intensity
-- ✅ **Hybrid Summarization** — AI summary with NLTK extractive fallback
-- ✅ **Readability Bar Chart** — Live JS bar chart showing grade drop after simplification
-- ✅ **Document Upload** — Supports `.txt` file uploads up to 50 MB
-
----
-
-### 🟢 Milestone 4 — NEW: Advanced Features
-
-#### 1. Multi-level Simplification Mode
-- ✅ **Three distinct modes** selectable via large card buttons:
-  - 📘 **Basic** — Minimal changes, preserves legal structure
-  - 📗 **Intermediate** — Balanced (default) — replaces jargon with everyday language
-  - 📕 **Advanced** — Maximum simplification, suitable for anyone
-- ✅ The selected mode is sent to the backend API (`simplification_mode` field)
-- ✅ A **mode badge** appears on the simplified text card after processing
-- ✅ Processing metrics displayed: time, grade reduction, original/simplified word count
-
-#### 2. Key Term Highlighting & Legal Glossary
-- ✅ **80+ legal terms** detected automatically in uploaded documents
-- ✅ Detected terms are **highlighted in amber** in the Original Text pane
-- ✅ **Hover tooltips** show plain-English definitions instantly
-- ✅ **Searchable Legal Terms Glossary** panel — collapsible, with live search filter
-- ✅ Custom glossary terms (added by admin) are merged into results
-- ✅ API endpoint: `POST /api/highlight_terms`
-
-#### 3. Admin Dashboard (`/admin`)
-- ✅ **Sidebar navigation** with 4 tabs:
-  | Tab | What it shows |
-  |---|---|
-  | 📊 Overview | Stat cards (total requests, avg time, avg grade reduction, docs, users) + mode breakdown bar chart + 7-day daily activity chart |
-  | 📋 Requests | Paginated table of every simplification log (date, document, mode, level, grades, time) |
-  | 📝 Document Review | All documents across all users — click any row to open inline correction editor, save corrected simplified text |
-  | 📚 Glossary Management | Add / delete custom legal term definitions that merge into highlighting results |
-- ✅ All simplification requests are **automatically logged** to MongoDB
-- ✅ Admin access: **first registered user** automatically becomes admin
-- ✅ One-time setup endpoint `POST /api/setup-admin` for existing users
-
----
-
-## 📁 Project Structure
-
-```
-contract-language-simplifier/
-├── app.py                     # Main Flask app — all routes & logic
-├── models.py                  # MongoDB models:
-│                              #   User, Document, SimplificationLog, GlossaryTerm
-├── requirements.txt           # All Python dependencies
-├── .env                       # Environment config (not in repo)
-│
-├── nlp/
-│   ├── model.py               # FLAN-T5 simplification & summarization
-│   ├── legal_terms.py         # 80+ term glossary, highlighting & tooltip HTML   ← NEW
-│   ├── readability.py         # Flesch-Kincaid & Gunning Fog scoring
-│   ├── preprocessing.py       # SpaCy/NLTK text cleaning pipeline
-│   └── chunking.py            # Large document chunking for FLAN-T5
-│
-├── templates/
-│   ├── view_document.html     # Document viewer — mode cards, highlighted text,
-│   │                          # glossary panel, metrics, bar chart             ← REDESIGNED
-│   ├── admin.html             # Admin dashboard with 4 tabs                    ← NEW
-│   ├── dashboard.html         # User dashboard
-│   ├── login.html             # Login page
-│   └── register.html          # Registration page
-│
-└── static/
-    ├── css/
-    │   ├── style.css          # Dashboard styles
-    │   └── auth.css           # Login/Register styles
-    └── js/                    # Frontend logic
-```
+### 🟢 Admin Dashboard
+The first registered user is automatically granted an Admin role. The dashboard at `/admin` offers:
+- **Overview**: System statistics, simplification logs, mode breakdown charts, and a 7-day activity graph.
+- **Document Review**: Administrators can manually review AI generations and save corrected simplified text for continuous improvement.
+- **Glossary Management**: Add, update, or delete custom legal terms and definitions to continuously expand the app's highlighted vocabulary. 
 
 ---
 
@@ -132,15 +64,15 @@ contract-language-simplifier/
 
 ### Prerequisites
 - Python 3.8+
-- MongoDB installed and running locally (or MongoDB Atlas URI)
+- MongoDB running locally or a MongoDB Atlas account
 
-### Step 1: Clone Repository
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/Fathima-Parli/contract-language-simplifier
-cd contract-language-simplifier
+git clone https://github.com/Chakkasandeep/Contract-Language-Simplifier.git
+cd Contract-Language-Simplifier
 ```
 
-### Step 2: Create Virtual Environment
+### 2. Create a Virtual Environment
 ```bash
 python -m venv venv
 
@@ -151,96 +83,60 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
+python -m nltk.downloader punkt punkt_tab stopwords
 ```
 
-### Step 4: Configure Environment
-Create a `.env` file in the project root:
+### 4. Configure Environment Variables
+Create a `.env` file in the project's root directory:
 ```env
 SECRET_KEY=your_secret_key_here
 MONGODB_URI=mongodb://localhost:27017/contract_simplifier
 ```
 
-### Step 5: Run Application
+### 5. Run the Application
 ```bash
 python app.py
 ```
-Open your browser at **http://localhost:8000**
+Open your browser and navigate to **http://localhost:8000** (or the port specified in console output).
 
 ---
 
-## 📋 API Endpoints
+## 📋 API Overview
 
-### Auth
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/register` | Register new user |
-| `POST` | `/api/login` | Authenticate user |
-| `GET` | `/logout` | Clear session & logout |
+### Documents & AI Actions
+- `POST /api/upload`: Upload a document (text or `.txt` file).
+- `GET /document/<doc_id>`: View document with highlighting and simplification tools.
+- `POST /simplify/<doc_id>`: Request AI simplification.
+- `POST /summarize/<doc_id>`: Generate a summary of the document.
+- `POST /api/analyze`: Readability scores & complexity analysis.
+- `POST /api/highlight_terms`: Detect legal terms in provided text.
 
-### Documents
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/upload` | Upload a document (text or `.txt` file) |
-| `GET` | `/document/<doc_id>` | View document with highlighting & tools |
-| `POST` | `/simplify/<doc_id>` | Simplify text — accepts `level` (1-100) & `simplification_mode` (basic/intermediate/advanced) |
-| `POST` | `/summarize/<doc_id>` | Generate hybrid AI summary |
-| `POST` | `/api/analyze` | Analyze text for readability scores |
-| `POST` | `/api/highlight_terms` | Detect & highlight legal terms in text |
-
-### Admin (🔐 Admin only)
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/admin` | Admin dashboard UI |
-| `GET` | `/api/admin/stats` | Aggregated usage statistics |
-| `GET` | `/api/admin/requests` | Paginated simplification request logs |
-| `GET` | `/api/admin/documents` | All documents (all users) |
-| `POST` | `/api/admin/document/<id>/correct` | Save admin-corrected simplified text |
-| `GET` | `/api/admin/glossary` | List custom glossary terms |
-| `POST` | `/api/admin/glossary` | Add custom legal term |
-| `DELETE` | `/api/admin/glossary/<id>` | Delete custom term |
-| `POST` | `/api/setup-admin` | One-time: grant admin to logged-in user |
+### Admin Tools (Admin Only)
+- `GET /api/admin/stats`: Aggregated global usage statistics.
+- `GET /api/admin/requests`: Paginated logs of simplification behaviors.
+- `POST /api/admin/document/<id>/correct`: Save human-corrected text over the AI output.
+- `POST /api/setup-admin`: One-time automated route to elevate the first user to standard Administrator. 
 
 ---
 
-## 🔐 Admin Access
+## 📸 Project Structure
 
-The **first user to register** is automatically granted admin privileges.
-
-**Already registered before admin was added?** Run this in the browser console while logged in:
-```javascript
-fetch('/api/setup-admin', {method:'POST'})
-  .then(r=>r.json())
-  .then(d=>{ alert(d.message); if(d.redirect) window.location=d.redirect; })
-```
-
----
-
-## 📸 UI Overview
-
-| Screen | Description |
-|---|---|
-| **Document View** | Blue gradient header, User View / Admin Dashboard tabs, 3 simplification mode cards, side-by-side original & simplified text, legal term highlighting with tooltips, searchable glossary panel |
-| **Admin Dashboard** | Navy sidebar, 4-tab layout, stat cards, mode breakdown & activity charts, document correction editor, glossary CRUD |
-
----
-
-## 📦 Dependencies
-
-```
-flask==3.0.0
-flask-cors==4.0.0
-flask-session==0.6.0
-pymongo==4.6.1
-python-dotenv==1.0.0
-bcrypt==4.1.2
-email-validator==2.1.0
-transformers
-torch
-spacy
-nltk
-textstat
+```text
+contract-language-simplifier/
+├── app.py                     # Main Flask routing logic
+├── models.py                  # Pymongo Data Models
+├── requirements.txt           
+├── .env                       # Environment setup variables
+├── nlp/
+│   ├── model.py               # FLAN-T5 AI inference module
+│   ├── legal_terms.py         # Legal Glossary and term matching logic
+│   ├── readability.py         # Readability Index calculators
+│   ├── preprocessing.py       # Spacy/NLTK tokenizers 
+│   └── chunking.py            
+├── templates/                 # Jinja HTML UI Views
+└── static/                    # Custom CSS Styles and JS Client Logic
 ```
